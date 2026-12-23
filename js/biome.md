@@ -126,15 +126,7 @@ Add to the root `package.json`:
   CI.
 - `check:fix` applies all safe fixes. Do not use `--unsafe` in scripts.
 
-## 4. Editor and CI
-
-- Add the Biome extension recommendation to `.vscode/extensions.json`
-  (`biomejs.biome`) and set it as the default formatter for TypeScript,
-  JavaScript and JSON in `.vscode/settings.json`, with format on save and
-  `source.organizeImports.biome` on save.
-- Run `yarn check` in CI as a required step.
-
-## 5. Pitfalls found in the reference workspace (do NOT replicate)
+## 4. Pitfalls found in the reference workspace (do NOT replicate)
 
 1. The `$schema` pointed at version 2.3.2 while the installed CLI was 2.3.6, so
    Biome reported a version mismatch. Always match the installed version.
@@ -148,7 +140,7 @@ Add to the root `package.json`:
 5. `files.includes` covered only `src/**`, so root config and script files were
    never checked. Extend it when the project has code outside `src/`.
 
-## 6. Definition of done
+## 5. Definition of done
 
 - `biome.json` exists at the root and contains no package, app or project names.
 - `@biomejs/biome` is pinned to an exact version, and the `$schema` version
