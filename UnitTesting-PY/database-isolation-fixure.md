@@ -71,6 +71,7 @@ class UserTests(BaseTestClass):
 ```
 
 Rules:
+
 - Do not define a pytest `database()` fixture or any other autouse fixture for this. The base class does the work.
 - Inherit from `BaseTestClass` instead of `unittest.TestCase` in every test class that uses the database. Tests that never touch the database may stay plain `unittest.TestCase`.
 - `setUp` calls `Base.metadata.create_all(...)`. `tearDown` calls `Base.metadata.drop_all(...)`. Always call `super().setUp()` and `super().tearDown()` in subclasses that override them. In `tearDown`, call `db_session.remove()` before `drop_all`, so no open session holds locks on the tables.

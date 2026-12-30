@@ -50,6 +50,7 @@ db_session.commit()                        # only if the test needs a commit
 ```
 
 Rules:
+
 - Set `sqlalchemy_session` to the shared session and `sqlalchemy_session_persistence = "flush"`. Rows are flushed, not committed.
 - Use `Sequence` for unique fields and `Faker` for realistic values.
 - Use `SubFactory` for foreign keys, so related rows are created automatically.
