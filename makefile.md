@@ -33,6 +33,7 @@ clean-test: ## remove test and coverage artifacts
 ```
 
 Rules:
+
 - `make test` is the single entry point for running the suite. Use it, not ad-hoc `pytest` calls, when reporting results.
 - Run `make lint` and `make test` before finishing any change.
 - Makefile recipes must be indented with tabs, not spaces.

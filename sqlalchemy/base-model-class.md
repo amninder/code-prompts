@@ -15,7 +15,7 @@ Do not add a `Model.query` class property. It uses the legacy query interface. U
 
 ## Files
 
-```
+```text
 myapp/models/config/
   __init__.py     # re-exports Base, Model, db_session, configure_engines, ...
   metadata.py     # naming convention and one MetaData per bind key

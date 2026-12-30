@@ -12,6 +12,7 @@ markers =
 ```
 
 Rules:
+
 - `asyncio_mode = auto` lets `async def` tests run without `@pytest.mark.asyncio`. It needs `pytest-asyncio`.
 - `asyncio_default_fixture_loop_scope = function` gives each test its own event loop, so tests stay independent.
 - `testpaths = tests` means a bare `pytest` only collects `tests/`.
@@ -20,7 +21,7 @@ Rules:
 
 Dev dependencies to include in the dev requirements file:
 
-```
+```text
 pytest>=8.0
 pytest-asyncio>=0.23
 pytest-cov>=5.0

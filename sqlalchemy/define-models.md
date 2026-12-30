@@ -4,7 +4,7 @@ Define models with the SQLAlchemy 2.0 typed style: `Mapped[...]` annotations plu
 
 ## Package layout
 
-```
+```text
 myapp/models/
   __init__.py        # imports every model and lists it in __all__
   config/            # Base, engine and session (see "SQLAlchemy database config")
