@@ -25,6 +25,8 @@ The rules that matter:
 
 ```text
 README.md        shared constants, models, conventions        (do this first)
+model.md         the database models and the database module  (before everything else)
+schema.md        the Pydantic schemas for the models          (after model.md)
 __init__.md      the package marker
 errors.md        the exceptions
 mock_psp.md      a fake PSP you can script (and its HTTP face)
@@ -36,7 +38,8 @@ webhooks.md      the mailroom: signed, de-duplicated, re-read card updates
 ```text
 <pkg>/
 ├── constants/billing.py        shared constants and enums (below)
-├── models/                     Subscription, PaymentCard, Charge, WebhookEvent (below)
+├── models/                     Subscription, PaymentCard, Charge, WebhookEvent (model.md)
+├── schemas/                    Pydantic v2 request and response schemas (schema.md)
 └── billing/
     ├── __init__.py
     ├── errors.py
@@ -96,7 +99,8 @@ class PspMode(StrEnum):             APPROVE = "approve"; SOFT_DECLINE = "soft_de
 
 ## Models (SQLAlchemy 2.x, `Mapped[...]` / `mapped_column`)
 
-If a model exists, only add what is missing. Add each model's tables to the autouse test fixture.
+The full prompt for these is `model.md`, and `schema.md` covers the matching Pydantic schemas. The
+summary below is the quick reference. If a model exists, only add what is missing. Add each model's tables to the autouse test fixture.
 
 **`PaymentCard`** (table `payment_methods`): `id` PK; `card_id` `String(64)` unique indexed (the
 card platform's id); `pan_alias` `String(128)` nullable; `last4` `String(4)`; `bin`
